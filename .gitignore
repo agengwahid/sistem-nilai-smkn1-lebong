@@ -1,0 +1,12 @@
+/vendor
+/node_modules
+/.env
+/.env.*
+/storage/*.key
+/public/storage
+/storage/logs
+/storage/framework
+/bootstrap/cache
+.idea
+.vscode
+.DS_Store
