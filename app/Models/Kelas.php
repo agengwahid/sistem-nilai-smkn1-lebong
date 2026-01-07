@@ -10,7 +10,8 @@ class Kelas extends Model
 
     protected $fillable = [
         'nama_kelas',
-        'wali_kelas_id'
+        'wali_kelas_id',
+        'tingkat',
     ];
 
     /* ================= RELASI ================= */
@@ -20,13 +21,25 @@ class Kelas extends Model
         return $this->belongsTo(Guru::class, 'wali_kelas_id');
     }
 
-    public function siswa()
-    {
-        return $this->hasMany(Siswa::class);
-    }
-
     public function mengajar()
     {
         return $this->hasMany(Mengajar::class);
     }
+    
+    public function siswaAktif()
+{
+    return $this->belongsToMany(Siswa::class, 'siswa_kelas')
+        ->withPivot('tahun_ajar_id')
+        ->wherePivot('tahun_ajar_id', tahunAjarAktif()->id);
+}
+
+    public function riwayatSiswa()
+    {
+        return $this->belongsToMany(
+            Siswa::class,
+            'siswa_kelas'
+        )->withPivot('tahun_ajar_id')
+         ->withTimestamps();
+    }
+
 }

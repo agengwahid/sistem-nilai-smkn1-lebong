@@ -19,9 +19,9 @@ class KelasController extends Controller
     }
 
     public function store(Request $r) {
-        $r->validate(['nama_kelas'=>'required']);
-        Kelas::create($r->only('nama_kelas','wali_kelas_id'));
-        return redirect()->route('kelas.index')->with('ok','Kelas ditambahkan');
+        $r->validate(['nama_kelas'=>'required', 'tingkat'=>'required']);
+        Kelas::create($r->only('nama_kelas','wali_kelas_id', 'tingkat'));
+        return redirect()->route('kelas.index')->with('success',"Kelas {$r->nama_kelas} Berhasil Ditambahkan");
     }
 
     public function edit(Kelas $kelas) {
@@ -30,12 +30,12 @@ class KelasController extends Controller
     }
 
     public function update(Request $r, Kelas $kelas) {
-        $kelas->update($r->only('nama_kelas','wali_kelas_id'));
-        return redirect()->route('kelas.index')->with('ok','Kelas diperbarui');
+        $kelas->update($r->only('nama_kelas','wali_kelas_id', 'tingkat'));
+        return redirect()->route('kelas.index')->with('success',"Data Kelas {$kelas->nama_kelas} Berhasil Diperbaruhi");
     }
 
     public function destroy(Kelas $kelas) {
         $kelas->delete();
-        return back()->with('ok','Kelas dihapus');
+        return back()->with('success',"Kelas {$kelas->nama_kelas} Berhasil Dihapus");
     }
 }

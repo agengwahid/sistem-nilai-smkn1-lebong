@@ -12,6 +12,7 @@ class Materi extends Model
     'mengajar_id',
     'judul',
     'deskripsi',
+    'semester',
     ];
 
 

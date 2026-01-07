@@ -10,6 +10,7 @@ class User extends Authenticatable
     use Notifiable;
 
     protected $fillable = [
+        'nama',
         'username',
         'password',
         'role'

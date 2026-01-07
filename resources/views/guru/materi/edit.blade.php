@@ -6,8 +6,7 @@
 <div class="card">
 <div class="card-body">
 
-<form method="POST"
-      action="{{ route('guru.materi.update', $materi) }}">
+<form method="POST" action="{{ route('guru.materi.update', $materi->id) }}">
 @csrf
 @method('PUT')
 

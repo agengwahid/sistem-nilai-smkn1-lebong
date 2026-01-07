@@ -1,30 +1,88 @@
 @extends('admin.layout')
 
 @section('content')
-<h4>Tambah Kelas</h4>
+<h4 class="mb-3">Tambah Kelas</h4>
 
-<div class="card p-4">
-<form method="POST" action="{{ route('kelas.store') }}">
-@csrf
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
 
-<div class="mb-3">
-    <label class="form-label">Nama Kelas</label>
-    <input type="text" name="nama_kelas" class="form-control" required>
-</div>
+        <form method="POST" action="{{ route('kelas.store') }}" id="formKelas">
+            @csrf
 
-<div class="mb-3">
-    <label class="form-label">Wali Kelas</label>
-    <select name="wali_kelas_id" class="form-control">
-        <option value="">-- Pilih Guru --</option>
-        @foreach($guru as $g)
-        <option value="{{ $g->id }}">{{ $g->nama }}</option>
-        @endforeach
-    </select>
-</div>
+            {{-- NAMA KELAS --}}
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Nama Kelas 
+                </label>
+                <input type="text"
+                       name="nama_kelas"
+                       id="nama_kelas"
+                       class="form-control"
+                       required>
+            </div>
 
-<button class="btn btn-success">Simpan</button>
-<a href="{{ route('kelas.index') }}" class="btn btn-secondary">Kembali</a>
+            {{-- TINGKAT --}}
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Tingkat 
+                </label>
+                <select name="tingkat"
+                        id="tingkat"
+                        class="form-select"
+                        required>
+                    <option value="">Pilih Tingkat</option>
+                    <option value="X">X</option>
+                    <option value="XI">XI</option>
+                    <option value="XII">XII</option>
+                </select>
+            </div>
 
-</form>
+            {{-- WALI KELAS --}}
+            <div class="mb-4">
+                <label class="form-label fw-bold">Wali Kelas</label>
+                <select name="wali_kelas_id"
+                        class="form-select">
+                    <option value="">Pilih Guru</option>
+                    @foreach($guru as $g)
+                        <option value="{{ $g->id }}">
+                            {{ $g->nama }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            {{-- ACTION --}}
+            <div class="d-flex justify-content-between">
+                <a href="{{ route('kelas.index') }}"
+                   class="btn btn-secondary px-4">
+                    Kembali
+                </a>
+
+                <button type="submit"
+                        id="btnSubmit"
+                        class="btn btn-success px-4"
+                        disabled>
+                    Simpan
+                </button>
+            </div>
+
+        </form>
+
+    </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+const namaKelas = document.getElementById('nama_kelas');
+const tingkat   = document.getElementById('tingkat');
+const btn       = document.getElementById('btnSubmit');
+
+function validateKelas() {
+    btn.disabled = !(namaKelas.value.trim() !== '' && tingkat.value !== '');
+}
+
+namaKelas.addEventListener('input', validateKelas);
+tingkat.addEventListener('change', validateKelas);
+</script>
+@endpush

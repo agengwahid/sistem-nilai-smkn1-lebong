@@ -11,15 +11,20 @@ use Illuminate\Support\Facades\Auth;
 class MateriController extends Controller
 {
     public function index()
-    {
-        $guru = Auth::user()->guru;
+{
+    $guru = Auth::user()->guru;
+    $semester = semesterAktif();
 
-        $materi = Materi::whereHas('mengajar', function ($q) use ($guru) {
-            $q->where('guru_id', $guru->id);
-        })->with('mengajar.kelas', 'mengajar.mapel')->get();
+    $materi = Materi::where('semester', $semester)
+        ->whereHas('mengajar', function ($q) use ($guru) {
+            $q->where('guru_id', $guru->id)
+              ->whereHas('tahunAjar', fn ($t) => $t->where('aktif', 1));
+        })
+        ->with('mengajar.kelas', 'mengajar.mapel')
+        ->get();
 
-        return view('guru.materi.index', compact('materi'));
-    }
+    return view('guru.materi.index', compact('materi','semester'));
+}
 
     public function create()
     {
@@ -28,7 +33,7 @@ class MateriController extends Controller
     }
 
     public function store(Request $request, Mengajar $mengajar)
-{
+    {
     if ($mengajar->guru_id !== auth()->user()->guru->id) {
         abort(403);
     }
@@ -42,9 +47,11 @@ class MateriController extends Controller
         'mengajar_id' => $mengajar->id,
         'judul'       => $request->judul,
         'deskripsi'   => $request->deskripsi,
+        'semester' => $mengajar->semester,
+
     ]);
 
-    return back()->with('ok', 'Materi berhasil ditambahkan');
+    return back()->with('ok', 'Materi semester '.$mengajar->semester.' berhasil ditambahkan');
 }
 
 

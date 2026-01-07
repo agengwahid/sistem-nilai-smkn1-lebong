@@ -8,6 +8,7 @@ use App\Models\Guru;
 use App\Models\Kelas;
 use App\Models\Mapel;
 use App\Models\TahunAjar;
+use App\Models\Nilai;
 use Illuminate\Http\Request;
 
 class MengajarController extends Controller
@@ -37,15 +38,35 @@ class MengajarController extends Controller
             'tahun_ajar_id' => 'required',
         ]);
 
-        Mengajar::create($request->all());
+        Mengajar::create([
+        'guru_id' => $request->guru_id,
+        'kelas_id' => $request->kelas_id,
+        'mapel_id' => $request->mapel_id,
+        'tahun_ajar_id' => $request->tahun_ajar_id,
+        'semester' => semesterAktif(), // 🔑 INI KUNCINYA
+        ]);
 
         return redirect()->route('mengajar.index')
-            ->with('ok','Guru berhasil ditetapkan mengajar');
+            ->with('success','Guru berhasil ditetapkan mengajar');
     }
 
     public function destroy(Mengajar $mengajar)
     {
         $mengajar->delete();
-        return back()->with('ok','Data mengajar dihapus');
+        return back()->with('success','Data mengajar dihapus');
     }
+
+    public function bukaKunciNilai(Mengajar $mengajar)
+{
+    $tahunAjar = tahunAjarAktif();
+    $semester  = semesterAktif();
+
+    Nilai::where('mengajar_id', $mengajar->id)
+        ->where('tahun_ajar_id', $tahunAjar->id)
+        ->where('semester', $semester)
+        ->update(['status' => 'draft']);
+
+    return back()->with('success', 'Kunci nilai berhasil dibuka');
+}
+
 }

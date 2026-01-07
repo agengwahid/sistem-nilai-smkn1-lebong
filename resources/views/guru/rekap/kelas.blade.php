@@ -7,6 +7,11 @@
     Kelas {{ $mengajar->kelas->nama_kelas }}
 </p>
 
+<div class="alert alert-info">
+    Tahun Ajar: <b>{{ tahunAjarAktif()->tahun }}</b> |
+    Semester: <b>{{ ucfirst($semester) }}</b>
+</div>
+
 <div class="card">
 <div class="card-body table-responsive">
 
@@ -21,6 +26,29 @@
    📊 Export Excel (CSV)
     </a>
 </div>
+
+@php
+    $terkunci = \App\Models\Nilai::where('mengajar_id', $mengajar->id)
+        ->where('tahun_ajar_id', tahunAjarAktif()->id)
+        ->where('semester', semesterAktif())
+        ->where('status', 'terkunci')
+        ->exists();
+@endphp
+
+@if($terkunci)
+    <div class="alert alert-success">
+        🔒 Nilai sudah dikunci
+    </div>
+@else
+    <form method="POST"
+          action="{{ route('guru.nilai.kunci', $mengajar) }}"
+          onsubmit="return confirm('Yakin mengunci nilai? Setelah dikunci tidak bisa diedit.')">
+        @csrf
+        <button class="btn btn-danger btn-sm mb-3">
+            🔒 Kunci Nilai Semester {{ ucfirst($semester) }}
+        </button>
+    </form>
+@endif
 
 <table class="table table-bordered align-middle">
 <thead class="table-secondary">
@@ -54,16 +82,20 @@
 
     @foreach($materi as $m)
         @php
-            $tugas = $nilai[$s->id]
+            $nilaiSiswa = $nilai[$s->id] ?? collect();
+
+            $tugas = $nilaiSiswa
                 ->where('materi_id', $m->id)
                 ->where('jenis_nilai', 'tugas')
-                ->first()->nilai ?? 0;
+                ->first()
+                ->nilai ?? 0;
 
-            $uh = $nilai[$s->id]
+            $uh = $nilaiSiswa
                 ->where('materi_id', $m->id)
                 ->where('jenis_nilai', 'uh')
-                ->first()->nilai ?? 0;
-        @endphp
+                ->first()
+                ->nilai ?? 0;
+            @endphp
 
         <td>{{ $tugas }}</td>
         <td>{{ $uh }}</td>
@@ -71,12 +103,20 @@
 
     {{-- UTS --}}
     <td>
-        {{ $nilai[$s->id]->where('jenis_nilai','uts')->first()->nilai ?? 0 }}
+        {{ 
+            optional(
+                $nilai[$s->id] ?? collect()
+        )->where('jenis_nilai','uts')->first()->nilai ?? 0 
+        }}
     </td>
 
     {{-- UAS --}}
     <td>
-        {{ $nilai[$s->id]->where('jenis_nilai','uas')->first()->nilai ?? 0 }}
+        {{ 
+            optional(
+                $nilai[$s->id] ?? collect()
+        )->where('jenis_nilai','uas')->first()->nilai ?? 0 
+        }}
     </td>
 
     {{-- RATA-RATA --}}

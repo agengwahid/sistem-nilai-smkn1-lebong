@@ -1,42 +1,39 @@
 @extends('guru.layout')
 
 @section('content')
-<h5 class="mb-3">
-    📕 Nilai UAS – {{ $mengajar->mapel->nama_mapel }}
-</h5>
+<h5>Nilai UAS – Semester {{ ucfirst($semester) }}</h5>
 
-<form method="POST"
-      action="{{ route('guru.nilai.uas.update', $mengajar) }}">
+<form method="POST" action="{{ route('guru.nilai.uas.store',$mengajar) }}">
 @csrf
-@method('PUT')
 
-<table class="table table-bordered align-middle">
-<tr class="table-secondary">
-    <th>Nama Siswa</th>
-    <th width="150">Nilai UAS</th>
+<table class="table table-bordered">
+<tr>
+    <th>Nama</th>
+    <th>UAS</th>
 </tr>
 
+@if($siswa->isEmpty())
+<tr>
+    <td colspan="2" class="text-center text-muted">
+        Tidak ada siswa di kelas ini pada tahun ajar aktif
+    </td>
+</tr>
+@else
 @foreach($siswa as $s)
 <tr>
-<td>{{ $s->nama }}</td>
-<td>
-<input type="number"
-       name="nilai[{{ $s->id }}]"
-       class="form-control"
-       min="0" max="100"
-       value="{{ optional($nilai->get($s->id))->nilai }}">
-</td>
+    <td>{{ $s->nama }}</td>
+    <td>
+        <input type="number"
+               name="uas[{{ $s->id }}]"
+               value="{{ $nilai[$s->id]->nilai ?? '' }}"
+               class="form-control">
+    </td>
 </tr>
 @endforeach
+@endif
+
 </table>
 
-<button class="btn btn-danger">
-    💾 Simpan Nilai UAS
-</button>
-
-<a href="{{ route('guru.mengajar.show', $mengajar) }}"
-   class="btn btn-secondary">
-    Kembali
-</a>
+<button class="btn btn-success">Simpan</button>
 </form>
 @endsection

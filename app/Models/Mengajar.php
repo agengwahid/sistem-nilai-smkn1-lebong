@@ -12,7 +12,8 @@ class Mengajar extends Model
         'guru_id',
         'mapel_id',
         'kelas_id',
-        'tahun_ajar_id'
+        'tahun_ajar_id',
+        'semester',
     ];
 
     /* ================= RELASI ================= */

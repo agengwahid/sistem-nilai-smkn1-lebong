@@ -8,13 +8,12 @@ use App\Models\Guru;
 
 class KelasSeeder extends Seeder
 {
-    public function run(): void
+    public function run()
     {
-        $waliKelas = Guru::first();
-
-        Kelas::create([
-            'nama_kelas' => 'X RPL 1',
-            'wali_kelas_id' => $waliKelas->id
-        ]);
+    Kelas::insert([
+        ['nama_kelas' => 'X RPL 1', 'tingkat' => 'X'],
+        ['nama_kelas' => 'XI RPL', 'tingkat' => 'XI'],
+        ['nama_kelas' => 'XII RPL', 'tingkat' => 'XII'],
+    ]);
     }
 }

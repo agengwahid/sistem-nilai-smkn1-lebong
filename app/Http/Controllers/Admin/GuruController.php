@@ -26,6 +26,7 @@ class GuruController extends Controller
         ]);
         $user = User::create([
             'username'=>$r->username,
+            'nama'=>$r->nama,
             'password'=>Hash::make('guru123'),
             'role'=>'guru'
         ]);
@@ -35,7 +36,7 @@ class GuruController extends Controller
             'nama'=>$r->nama,
             'no_hp'=>$r->no_hp
         ]);
-        return redirect()->route('guru.index')->with('ok','Guru ditambahkan');
+        return redirect()->route('guru.index')->with('success',"Guru {$user->nama} Berhasil Ditambahkan");
     }
 
     public function edit(Guru $guru) {
@@ -44,11 +45,11 @@ class GuruController extends Controller
 
     public function update(Request $r, Guru $guru) {
         $guru->update($r->only('nama','no_hp'));
-        return redirect()->route('guru.index')->with('ok','Guru diperbarui');
+        return redirect()->route('guru.index')->with('success',"Data Guru {$guru->nama} Berhasil Diupdate");
     }
 
     public function destroy(Guru $guru) {
         $guru->user->delete();
-        return back()->with('ok','Guru dihapus');
+        return back()->with('success',"Guru {$guru->nama} dihapus");
     }
 }

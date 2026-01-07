@@ -24,6 +24,7 @@ class SiswaController extends Controller
         $r->validate(['nis'=>'required|unique:siswa','nama'=>'required']);
         $user = User::create([
             'username'=>$r->nis,
+            'nama'=>$r->nama,
             'password'=>Hash::make('siswa123'),
             'role'=>'siswa'
         ]);
@@ -33,7 +34,7 @@ class SiswaController extends Controller
             'nama'=>$r->nama,
             'kelas_id'=>$r->kelas_id
         ]);
-        return redirect()->route('siswa.index')->with('ok','Siswa ditambahkan');
+        return redirect()->route('siswa.index')->with('success',"Siswa {$user->nama} Berhasil Ditambahkan");
     }
 
     public function edit(Siswa $siswa) {
@@ -43,11 +44,11 @@ class SiswaController extends Controller
 
     public function update(Request $r, Siswa $siswa) {
         $siswa->update($r->only('nama','kelas_id'));
-        return redirect()->route('siswa.index')->with('ok','Siswa diperbarui');
+        return redirect()->route('siswa.index')->with('success',"Data Siswa {$siswa->nama} Berhasil Diperbaruhi");
     }
 
     public function destroy(Siswa $siswa) {
         $siswa->user->delete();
-        return back()->with('ok','Siswa dihapus');
+        return back()->with('success',"Siswa {$siswa->nama} dihapus");
     }
 }
