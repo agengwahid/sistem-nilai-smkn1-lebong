@@ -5,25 +5,23 @@
 {{-- ================= HEADER ================= --}}
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-        <h4 class="mb-0">Edit Nilai Materi</h4>
+        <h4 class="mb-1">Edit Nilai Materi</h4>
         <small class="text-muted">
             {{ $mengajar->mapel->nama_mapel }} —
             Kelas {{ $mengajar->kelas->nama_kelas }}
         </small>
     </div>
 
-    <a href="{{ route('guru.mengajar.show', $mengajar) }}"
-       class="btn btn-secondary btn-sm">
-        ← Kembali
+    <a href="{{ route('guru.mengajar.show', $mengajar->id) }}"
+        class="btn btn-secondary btn-sm px-3">
+        <i class="bi bi-arrow-left me-1"></i> Kembali
     </a>
 </div>
 
-<hr>
-
 {{-- ================= INFO MATERI ================= --}}
 <div class="card mb-3 shadow-sm">
-    <div class="card-body">
-        <h5 class="fw-bold mb-1">{{ $materi->judul }}</h5>
+    <div class="card-body py-3">
+        <h5 class="fw-semibold mb-1">{{ $materi->judul }}</h5>
 
         @if($materi->deskripsi)
             <p class="text-muted mb-0">
@@ -35,8 +33,9 @@
 
 {{-- ================= ALERT ================= --}}
 @if(session('ok'))
-<div class="alert alert-success">
+<div class="alert alert-success alert-dismissible fade show">
     {{ session('ok') }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 @endif
 
@@ -50,11 +49,11 @@
 @method('PUT')
 
 <div class="table-responsive">
-<table class="table table-bordered align-middle">
+<table class="table table-bordered align-middle text-center">
 <thead class="table-secondary">
 <tr>
-    <th width="40">No</th>
-    <th>Nama Siswa</th>
+    <th width="50">No</th>
+    <th class="text-start">Nama Siswa</th>
     <th width="120">Tugas</th>
     <th width="120">UH</th>
 </tr>
@@ -63,54 +62,42 @@
 <tbody>
 @foreach($siswa as $i => $s)
 <tr>
-<td>{{ $i + 1 }}</td>
-<td>{{ $s->nama }}</td>
+    <td>{{ $i + 1 }}</td>
+    <td class="text-start">{{ $s->nama }}</td>
 
-{{-- NILAI TUGAS --}}
-<td>
-<input type="number"
-       name="nilai[{{ $s->id }}][tugas]"
-       class="form-control"
-       min="0" max="100"
-       placeholder="0–100"
-       value="{{ optional($nilai->get($s->id.'-tugas'))->nilai }}">
-</td>
+    <td>
+        <input type="number"
+               name="nilai[{{ $s->id }}][tugas]"
+               class="form-control text-center"
+               min="0" max="100"
+               placeholder="0–100"
+               value="{{ optional($nilai->get($s->id.'-tugas'))->nilai }}">
+    </td>
 
-{{-- NILAI UH --}}
-<td>
-<input type="number"
-       name="nilai[{{ $s->id }}][uh]"
-       class="form-control"
-       min="0" max="100"
-       placeholder="0–100"
-       value="{{ optional($nilai->get($s->id.'-uh'))->nilai }}">
-</td>
+    <td>
+        <input type="number"
+               name="nilai[{{ $s->id }}][uh]"
+               class="form-control text-center"
+               min="0" max="100"
+               placeholder="0–100"
+               value="{{ optional($nilai->get($s->id.'-uh'))->nilai }}">
+    </td>
 </tr>
 @endforeach
 </tbody>
 </table>
 </div>
 
-<div class="alert alert-warning small">
-    <strong>Perhatian:</strong><br>
-    Nilai yang dikosongkan akan <b>dianggap 0</b>.
-    Isi nilai secara eksplisit jika diperlukan.
+{{-- INFO RINGKAS --}}
+<div class="alert alert-warning small mt-3">
+    <strong>Perhatian:</strong>
+    Nilai yang dikosongkan akan dianggap <b>0</b> saat disimpan.
 </div>
 
-{{-- ================= CATATAN UX ================= --}}
-<div class="alert alert-info small mt-3">
-    <strong>Catatan Pengisian:</strong>
-    <ul class="mb-0">
-        <li>Isi <strong>0</strong> jika siswa tidak mengerjakan.</li>
-        <li>Kosongkan jika nilai belum diberikan.</li>
-        <li>Nilai kosong tidak akan dihitung dalam rekap.</li>
-    </ul>
-</div>
-
-{{-- ================= BUTTON ================= --}}
-<div class="d-flex justify-content-end gap-2">
-    <button type="submit" class="btn btn-primary">
-        💾 Simpan Perubahan
+{{-- BUTTON --}}
+<div class="d-flex justify-content-end mt-3">
+    <button type="submit" class="btn btn-primary px-4">
+        💾 Simpan Nilai
     </button>
 </div>
 

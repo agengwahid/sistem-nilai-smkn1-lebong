@@ -90,7 +90,9 @@ class NilaiController extends Controller
         }
     }
 
-    return back()->with('ok', 'Nilai materi disimpan');
+    return redirect()
+        ->route('guru.mengajar.show', $mengajar->id)
+        ->with('success', 'Nilai materi berhasil disimpan');
 }
 
     /**
@@ -158,10 +160,13 @@ class NilaiController extends Controller
             );
         }
 
-        return back()->with(
-            'ok',
-            'Nilai UTS semester ' . ucfirst($semester) . ' disimpan'
-        );
+        return redirect()
+            ->route('guru.mengajar.show', $mengajar->id)
+            ->with(
+                'success',
+                'Nilai UTS semester ' . ucfirst($semester) . ' berhasil disimpan'
+    );
+
     }
 
     /**
@@ -229,10 +234,12 @@ class NilaiController extends Controller
             );
         }
 
-        return back()->with(
-            'ok',
-            'Nilai UAS semester ' . ucfirst($semester) . ' disimpan'
-        );
+        return redirect()
+            ->route('guru.mengajar.show', $mengajar->id)
+            ->with(
+                'success',
+                'Nilai UAS semester ' . ucfirst($semester) . ' berhasil disimpan'
+            );
     }
 
     public function kunciNilai(Mengajar $mengajar)
@@ -258,7 +265,7 @@ class NilaiController extends Controller
         ->where('semester', $semester)
         ->update(['status' => 'terkunci']);
 
-    return back()->with('ok', 'Nilai berhasil dikunci');
+    return back()->with('success', 'Nilai berhasil dikunci');
 }
 
 }
